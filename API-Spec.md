@@ -1,12 +1,16 @@
-# Commons 
+# Common Guidelines 
 
 ### Request Headers
 
+> Every request (except Signup & Login) must carry these headers. 
+
 ```
-X-Access-Token   // Access token, for all APIs except for Signup & Login 
+X-Access-Token
 ```
 
 ### Response Headers 
+> Every response must carry these headers. 
+
 ```Javascript
 X-API-Version   // Current API Version
 X-API-Delay     // Total time taken to complete the request
@@ -24,7 +28,7 @@ X-API-Delay     // Total time taken to complete the request
 ```
 
 ### Success Response
-> Only valid for response with no data. 
+> Valid _only_ for responses with no data
 
 ```
 200
@@ -35,7 +39,7 @@ X-API-Delay     // Total time taken to complete the request
 
 # Modules
 
-## Landing Page / Signup / Login
+## 1. Landing Page / Signup / Login
 
 ### Landing
 
@@ -56,6 +60,8 @@ GET /landing
 ```
 
 ### Signup 
+
+> **TODO**: More details to be added for Social Media signups. 
 
 ```
 POST /signup 
@@ -97,15 +103,15 @@ POST /login
     "lastName": "",
     "username": "",
     "profileImage": "",
-    "userId":123
+    "userId": 123
   }
 }
 ```
 
-### Reset Password 
+### Forgot Password 
 
 ```
-POST /resetPassword 
+POST /password/forgot
 {
     "email":"demo@demo.com"
 }
@@ -119,7 +125,7 @@ POST /resetPassword
 ### Reset Password 
 
 ```
-POST /createNewPassword 
+POST /password/reset
 {
     "token":"sdfasdfasdsdfj3o4729342k3hv2sfhweur32y293ykh",
     "password":"Test!23"
@@ -131,12 +137,12 @@ POST /createNewPassword
 }
 ```
 
-## Activity
+## 2. Activity
 
 ### Profile Summry
 
 ```
-GET /profileSummry
+GET /profile
 
 200
 {
@@ -197,7 +203,7 @@ GET /feeds
 ### Like
 
 ```
-PUT feeds/<feedId>/like
+PUT /feeds/<feedId>/like
 {
     "like":true
 }
@@ -211,7 +217,7 @@ PUT feeds/<feedId>/like
 ### UnLike
 
 ```
-PUT feeds/<feedId>/unLike
+PUT /feeds/<feedId>/unLike
 {
     "like":false
 }
@@ -224,9 +230,10 @@ PUT feeds/<feedId>/unLike
 
 ### Commnets
 
-```
-GET feeds/<feedId>/comments
+> **TODO**: Will add pagination for comment listing. 
 
+```
+GET /feeds/<feedId>/comments
 200
 {
     "commnets":[
@@ -271,7 +278,7 @@ GET feeds/<feedId>/comments
 ### Post Comment 
 
 ```
-POST feeds/<feedId>/comments
+POST /feeds/<feedId>/comments
 {
     "comment": "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
 }
@@ -285,7 +292,7 @@ POST feeds/<feedId>/comments
 ### Post Reply 
 
 ```
-POST feeds/<commentId>/reply
+POST /feeds/<feedId>/comments/<commentId>/reply
 {
     "reply": "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
 }
@@ -299,7 +306,7 @@ POST feeds/<commentId>/reply
 ### Share Post 
 
 ```
-POST feeds/<feedId>/share
+POST /feeds/<feedId>/share
 
 200
 {
@@ -310,7 +317,7 @@ POST feeds/<feedId>/share
 ### Hide Post 
 
 ```
-POST feeds/<feedId>/hide
+POST /feeds/<feedId>/hide
 
 200
 {
@@ -321,7 +328,7 @@ POST feeds/<feedId>/hide
 ### Report this Post 
 
 ```
-POST feeds/<feedId>/report
+POST /feeds/<feedId>/report
 
 200
 {
@@ -332,7 +339,7 @@ POST feeds/<feedId>/report
 ### Unfollow Post 
 
 ```
-POST feeds/<feedId>/unfollow
+POST /feeds/<feedId>/unfollow
 
 200
 {
@@ -340,10 +347,12 @@ POST feeds/<feedId>/unfollow
 }
 ```
 
-### Job Openings
+## 3. Activity Sidebar
+
+### Jobs Opening
 
 ```
-GET /jobOpenings 
+GET /jobs 
 
 200
 {
@@ -389,11 +398,11 @@ GET /enhanceFeed
 ### People you may know
 
 ```
-GET /peopleYouMayKnow
+GET /people/recommendation
 
 200
 {
-   "people":[
+   "users":[
     {
         "userid":456,
         "firstName":"John",
@@ -417,11 +426,11 @@ GET /peopleYouMayKnow
 ### Bixex Start and Spotlight
 
 ```
-GET /bixesStartSpotlight 
+GET /spotlight 
 
 200
 {
-   "user":[
+   "users":[
     {
         "userid":456,
         "firstName":"John",
