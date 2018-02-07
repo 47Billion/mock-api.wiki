@@ -1,12 +1,18 @@
 # Commons 
 
-## Response Headers 
+### Request Headers
+
+```
+X-Access-Token   // Access token, for all APIs except for Signup & Login 
+```
+
+### Response Headers 
 ```Javascript
 X-API-Version   // Current API Version
 X-API-Delay     // Total time taken to complete the request
 ```
 
-## Error Response
+### Error Response
 
 ```
 4xx|5xx
@@ -17,7 +23,7 @@ X-API-Delay     // Total time taken to complete the request
 }
 ```
 
-## Success Response
+### Success Response
 > Only valid for response with no data. 
 
 ```
@@ -51,6 +57,10 @@ GET /landing
 
 ```
 POST /signup 
+X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq 
+{
+  "hello": "world"
+}
 
 200
 {
