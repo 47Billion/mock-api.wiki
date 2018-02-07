@@ -169,7 +169,7 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 PUT feeds/like 
 X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 {
-    "like":1            
+    "like":1            // 1 / -1
 }
 
 200
