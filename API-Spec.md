@@ -35,7 +35,7 @@ X-API-Delay     // Total time taken to complete the request
 
 # Modules
 
-## Module - A
+## Landing Page / Signup / Login
 
 ### Landing
 
@@ -101,6 +101,37 @@ POST /login
   }
 }
 ```
+
+### Reset Password 
+
+```
+POST /resetPassword 
+{
+    "email":"demo@demo.com"
+}
+
+200
+{
+  "success": true
+}
+```
+
+### Reset Password 
+
+```
+POST /createNewPassword 
+{
+    "token":"sdfasdfasdsdfj3o4729342k3hv2sfhweur32y293ykh",
+    "password":"Test!23"
+}
+
+200
+{
+  "success": true
+}
+```
+
+## Activity
 
 ### Profile Summry
 
