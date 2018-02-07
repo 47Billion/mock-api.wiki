@@ -12,8 +12,8 @@ X-API-Delay     // Total time taken to complete the request
 4xx|5xx
 {
   "error": true, 
-  "errorCode": 10987, 
-  "errorMessage": "Message to display on the UI"
+  "errorCode": 10987,    // Will be used for i18n, later in future. 
+  "errorMessage": "Message to display on the UI"  // Default message in English for this errorCode 
 }
 ```
 
@@ -27,10 +27,9 @@ X-API-Delay     // Total time taken to complete the request
 }
 ```
 
-
 # Modules
 
-## Landing
+### Landing
 
 ```
 GET /landing
@@ -45,6 +44,26 @@ GET /landing
       "title": "Lorem ipsum"
     }
   ]
+}
+```
+
+### Signup 
+
+```
+POST /signup 
+
+200
+{
+  "jwt": {
+    "access": "<sccess-token>",
+    "refresh": "<refresh-token>"   
+  },
+  "user": {
+    "firstName": "",
+    "lastName": "",
+    "username": "",
+    "profileImage": "" 
+  }
 }
 ```
 
