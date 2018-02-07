@@ -105,8 +105,7 @@ POST /login
 ### Profile Summry
 
 ```
-GET /profileSummry 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
+GET /profileSummry
 
 200
 {
@@ -123,8 +122,7 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Feeds
 
 ```
-GET /feeds 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
+GET /feeds
 
 200
 {
@@ -168,10 +166,23 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Like
 
 ```
-PUT feeds/like 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
+PUT feeds/<feedId>/like
 {
-    "like":1            // 1 / -1
+    "like":true
+}
+
+200
+{
+    "success": true
+}
+```
+
+### UnLike
+
+```
+PUT feeds/<feedId>/unLike
+{
+    "like":false
 }
 
 200
@@ -183,11 +194,7 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Commnets
 
 ```
-GET feeds/comments 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
-{
-    "feedId":5652      
-}
+GET feeds/<feedId>/comments
 
 200
 {
@@ -233,10 +240,8 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Post Comment 
 
 ```
-POST feeds/comments 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
+POST feeds/<feedId>/comments
 {
-    "postId":65485,
     "comment": "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
 }
 
@@ -249,10 +254,8 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Post Reply 
 
 ```
-POST feeds/reply 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
+POST feeds/<commentId>/reply
 {
-    "commentId":65485,
     "reply": "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
 }
 
@@ -265,11 +268,7 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Share Post 
 
 ```
-POST feeds/share 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
-{
-    "postId":65485
-}
+POST feeds/<feedId>/share
 
 200
 {
@@ -280,11 +279,7 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Hide Post 
 
 ```
-POST feeds/hide 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
-{
-    "postId":65485
-}
+POST feeds/<feedId>/hide
 
 200
 {
@@ -295,11 +290,7 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Report this Post 
 
 ```
-POST feeds/report 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
-{
-    "postId":65485
-}
+POST feeds/<feedId>/report
 
 200
 {
@@ -310,11 +301,7 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Unfollow Post 
 
 ```
-POST feeds/unfollow 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
-{
-    "postId":65485
-}
+POST feeds/<feedId>/unfollow
 
 200
 {
@@ -326,7 +313,6 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 
 ```
 GET /jobOpenings 
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 
 200
 {
@@ -349,7 +335,6 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 
 ```
 GET /enhanceFeed
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 
 200
 {
@@ -374,7 +359,6 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 
 ```
 GET /peopleYouMayKnow
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 
 200
 {
@@ -402,8 +386,7 @@ X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
 ### Bixex Start and Spotlight
 
 ```
-GET /bixesStartSpotlight
-X-Access-Token: jafskkfjkjsa2929248242ewndqwjor4u2040qwondljq
+GET /bixesStartSpotlight 
 
 200
 {
