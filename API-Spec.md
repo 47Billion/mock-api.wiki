@@ -1,15 +1,15 @@
 # Commons 
 
 ## Response Headers 
-```
-X-API-Version
-X-API-Delay
+```Javascript
+X-API-Version   // Current API Version
+X-API-Delay     // Total time taken to complete the request
 ```
 
 ## Error Response
 
 ```
-HTTP Error Code
+4xx|5xx
 {
   "error": true, 
   "errorCode": 10987, 
@@ -22,8 +22,10 @@ HTTP Error Code
 ## Landing
 
 ```
+>>
 GET /landing
 
+<<
 200 
 {
   "videoUrl": "http://bixex.xom/assets/howitworksvideo.mp4", 
