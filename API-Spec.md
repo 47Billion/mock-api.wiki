@@ -17,6 +17,17 @@ X-API-Delay     // Total time taken to complete the request
 }
 ```
 
+## Success Response
+> Only valid for response with no data. 
+
+```
+200
+{
+  "success": true, 
+}
+```
+
+
 # Modules
 
 ## Landing
