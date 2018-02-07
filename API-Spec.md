@@ -22,10 +22,8 @@ X-API-Delay     // Total time taken to complete the request
 ## Landing
 
 ```
->>
 GET /landing
 
-<<
 200 
 {
   "videoUrl": "http://bixex.xom/assets/howitworksvideo.mp4", 
