@@ -98,6 +98,7 @@ POST /login
     "access": "<sccess-token>",
     "refresh": "<refresh-token>"   
   },
+  "firstLogin":true,
   "user": {
     "firstName": "",
     "lastName": "",
